@@ -1693,7 +1693,7 @@ namespace Launcher
             {
                 // Never raise after the user closes the Dock or chooses another app.
                 if (MusicHome.Enabled() && _dockMapped && _ctl.IsActive && _pendingLaunch == null
-                    && Libc.system("vconftool get memory/appfw/current_fullscreen_appid 2>/dev/null | grep -Fq 'value = com.samsung.tv.cobalt-yt ('") == 0)
+                    && Libc.system("vconftool get memory/appfw/current_fullscreen_appid 2>/dev/null | grep -Fq 'value = org.vetromusic.native ('") == 0)
                 { Efl.elm_win_raise(_win); Efl.elm_win_activate(_win); }
             }
             catch (Exception ex) { Log("music home raise: " + ex.Message); }
@@ -1703,7 +1703,7 @@ namespace Launcher
         private static byte OnIdle(IntPtr data)
         {
             _idle = IntPtr.Zero;   // returning 0 makes ecore free the timer
-            try { if (MusicHome.Enabled() && _dockMapped) Libc.system(MusicHome.Command(true)); HideDock(); } catch (Exception ex) { Log("idle: " + ex); }
+            try { HideDock(); } catch (Exception ex) { Log("idle: " + ex); }
             return 0;
         }
 
@@ -2322,7 +2322,7 @@ namespace Launcher
             if (DockActive) HideDock(); else
             {
                 ProbeBegin("home");
-                if (MusicHome.Enabled()) Libc.system(MusicHome.Command(false));
+                if (MusicHome.Enabled()) Libc.system(MusicHome.Command());
                 ShowDock();
                 if (MusicHome.Enabled()) Efl.ecore_timer_add(2.0, MusicHomeRaiseCb, IntPtr.Zero);
             }
