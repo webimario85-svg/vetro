@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets" id="https://github.com/webimario85-svg/vetro/music" version="0.1.0" viewmodes="maximized">
+<tizen:application id="VetroMusic.music" package="VetroMusic" required_version="3.0"/>
+<content src="index.html"/><name>Vetro Music</name><tizen:profile name="tv-samsung"/>
+<access origin="https://www.youtube.com" subdomains="true"/><access origin="https://www.googlevideo.com" subdomains="true"/><access origin="https://www.ytimg.com" subdomains="true"/>
+<tizen:setting screen-orientation="landscape" context-menu="disable" background-support="disable" encryption="disable" install-location="auto" hwkey-event="enable"/>
+</widget>
