@@ -910,6 +910,7 @@ setInterval(function () { if (pairing && !document.hidden) paintPairing(); }, 10
 // Module scripts run after this classic script and before DOMContentLoaded.
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 </script>
+<script src="service/ptbr-ui.js"></script>
 <script type="module">import { Service } from 'wrt:service'; window.a2sService = Service;</script>
 </body>
 </html>

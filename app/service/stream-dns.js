@@ -1,6 +1,6 @@
 'use strict';
 // Import only exact host candidates; no third-party lists are redistributed.
-var dns = require('./local-dns');
+var dns = require('./local-dns.js');
 function preview(text, current) {
     if (typeof text !== 'string' || text.length > 65536) throw Error('List exceeds 64 KiB');
     var domains = dns.validate(current || []), added = [], ignored = 0, exceptions = [], lines = text.split(/\r?\n/);

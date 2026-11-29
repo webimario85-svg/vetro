@@ -3,7 +3,7 @@ namespace Launcher.Ui {
  internal static class PtBr {
   private static readonly Dictionary<string,string> Words = new Dictionary<string,string> {
    { "All apps", "Todos os apps" },
-   { "Samsung Home", "Inicio Samsung" },
+   { "Samsung Home", "In\u00edcio Samsung" },
    { "Sources", "Entradas" },
    { "Settings", "Configurações" },
    { "App store", "Loja de apps" },
@@ -35,6 +35,21 @@ namespace Launcher.Ui {
    { "Cancel", "Cancelar" },
    { "Choose", "Escolher" },
    { "No apps running", "Nenhum app em execução" },
+   { "Hold", "Segure" },
+   { "play here", "reproduzir aqui" },
+   { "choose", "escolher" },
+   { "return", "voltar" },
+   { "open", "abrir" },
+   { "close", "fechar" },
+   { "Reading the sound outputs\u2026", "Consultando sa\u00eddas de som\u2026" },
+   { "Looking for running apps\u2026", "Procurando apps em execu\u00e7\u00e3o\u2026" },
+   { "No apps are running", "Nenhum app em execu\u00e7\u00e3o" },
+   { "Optical", "\u00d3ptico" },
+   { "Connected", "Conectado" },
+   { "Not connected", "N\u00e3o conectado" },
+   { "Reading\u2026", "Consultando\u2026" },
+   { "Eco", "Eco" },
+   { "Natural", "Natural" },
   };
   internal static string Text(string value) { string result; return value != null && Words.TryGetValue(value, out result) ? result : value; }
  }
