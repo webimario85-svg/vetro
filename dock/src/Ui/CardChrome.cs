@@ -66,7 +66,7 @@ namespace Launcher.Ui
         /// <summary>The quieter line of the header.</summary>
         protected void SetSub(string text)
         {
-            Efl.evas_object_text_text_set(_sub, text);
+            Efl.evas_object_text_text_set(_sub, PtBr.Text(text));
             MeasureSub();
         }
 
@@ -80,7 +80,7 @@ namespace Launcher.Ui
         /// <summary>What the list says while it has no rows.</summary>
         protected void SetEmpty(string text)
         {
-            Efl.evas_object_text_text_set(_empty, text);
+            Efl.evas_object_text_text_set(_empty, PtBr.Text(text));
             MeasureEmpty();
         }
 
@@ -111,7 +111,7 @@ namespace Launcher.Ui
             _thumb = Slice("pill_cap", Design.CapSlice, TaskLayout.ScrollW / 2.0 / Design.CapSlice);
 
             _title = Text(FontBold, 30);
-            Efl.evas_object_text_text_set(_title, title);
+            Efl.evas_object_text_text_set(_title, PtBr.Text(title));
             _titleW = Efl.evas_object_text_horiz_advance_get(_title);
             _titleAsc = Ascent(_title);
             _sub = Text(Font, 22);
@@ -136,7 +136,7 @@ namespace Launcher.Ui
         private IntPtr FootText(string word)
         {
             IntPtr t = Text(Font, 22);
-            Efl.evas_object_text_text_set(t, word);
+            Efl.evas_object_text_text_set(t, PtBr.Text(word));
             return t;
         }
 

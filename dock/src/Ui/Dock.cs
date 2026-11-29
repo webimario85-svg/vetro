@@ -265,7 +265,7 @@ namespace Launcher.Ui
                 {
                     p.Obj = Efl.evas_object_text_add(_evas);
                     Efl.evas_object_text_font_set(p.Obj, Font, 22);
-                    Efl.evas_object_text_text_set(p.Obj, s);
+                    Efl.evas_object_text_text_set(p.Obj, PtBr.Text(s));
                     // No backing shape: a soft dark shadow keeps the word readable over bright video.
                     SoftShadow(p.Obj);
                     p.W = Efl.evas_object_text_horiz_advance_get(p.Obj);
@@ -320,7 +320,7 @@ namespace Launcher.Ui
         private void SetHint(NavHint h, string word, bool chevron)
         {
             if (h == null || h.Lead == null) return;
-            Efl.evas_object_text_text_set(h.Lead.Obj, word ?? h.Lead.Word);
+            Efl.evas_object_text_text_set(h.Lead.Obj, PtBr.Text(word ?? h.Lead.Word));
             h.Lead.W = Efl.evas_object_text_horiz_advance_get(h.Lead.Obj);
             // A key hint says the other words alone: its keys and its other words step aside until its own words come back.
             h.Override = word != null && (h.HasKeys || h.Parts.Count > 1);
@@ -792,7 +792,7 @@ namespace Launcher.Ui
                 {
                     // A pill carries its own name; nothing is written under it.
                     string text = _layout.IsPinned(idx) ? "" : idx == _moving ? "\u2039  " + _items[idx].Label + "  \u203a" : idx == _current ? _items[idx].Label + "  \u00b7  current" : _marked != null && _marked.Contains(idx) ? _items[idx].Label + "  \u00b7  in the row" : _items[idx].Label;
-                    Efl.evas_object_text_text_set(_label[k], text);
+                    Efl.evas_object_text_text_set(_label[k], PtBr.Text(text));
                     _labelW[k] = Efl.evas_object_text_horiz_advance_get(_label[k]);
                     _labelX[k] = int.MinValue;   // placed again below
                 }

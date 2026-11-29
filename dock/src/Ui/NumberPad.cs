@@ -236,7 +236,7 @@ namespace Launcher.Ui
         {
             IntPtr t = Efl.evas_object_text_add(evas);
             Efl.evas_object_text_font_set(t, Font, size);
-            Efl.evas_object_text_text_set(t, text);
+            Efl.evas_object_text_text_set(t, PtBr.Text(text));
             Efl.evas_object_show(t);
             return t;
         }
@@ -326,7 +326,7 @@ namespace Launcher.Ui
             SetShown(_tipBg, tip); SetShown(_tipText, tip);
             if (tip)
             {
-                Efl.evas_object_text_text_set(_tipText, c.Tip);
+                Efl.evas_object_text_text_set(_tipText, PtBr.Text(c.Tip));
                 int w = Efl.evas_object_text_horiz_advance_get(_tipText) + 44;
                 int cx = _slots[_model.Page][_model.Focus].X + c.Width / 2;
                 int x = Math.Max(_bodyX, Math.Min(_bodyX + _bodyW - w, cx - w / 2));

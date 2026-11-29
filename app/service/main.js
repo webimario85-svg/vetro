@@ -1425,6 +1425,7 @@ var server = http.createServer(function (req, res) {
         if (url === '/apps/launch') return handleLaunch(req,res);
         if (url === '/exec') return handleExec(req, res);
         if (url === '/debloat') return handleDebloatAction(req, res);
+        if (url === '/dns/import-preview') return readJsonBody(req,res,function(p){try{serveJson(res,require('./stream-dns.js').preview(p.text,p.current))}catch(e){serveJson(res,{error:e.message},400)}});
         if (url === '/dns') return readJsonBody(req,res,function(p){var task=p.action==='observe'?dnsFilter.observe():p.action==='apply'?dnsFilter.apply(p.enabled,p.domains):Promise.reject(Error('Invalid filter action'));task.then(function(d){serveJson(res,d)}).catch(function(e){serveJson(res,{error:e.message},503)});});
         if (url === '/pairing-mode') return handlePairingMode(req,res);
         if (url === '/sdb-access') return handleSdbAccess(req,res);

@@ -60,7 +60,7 @@ namespace Launcher.Ui
             {
                 if (i >= _rows.Count) _rows.Add(new Row { Text = RowText(FontBold, 27), Check = RowIcon("out_check", Glyph) });
                 Efl.evas_object_text_ellipsis_set(_rows[i].Text, 1.0);
-                Efl.evas_object_text_text_set(_rows[i].Text, _state.Rows[i].Label);
+                Efl.evas_object_text_text_set(_rows[i].Text, PtBr.Text(_state.Rows[i].Label));
                 _rows[i].TextH = Efl.evas_object_text_vert_advance_get(_rows[i].Text);
                 _rows[i].Key = -1;
             }
@@ -77,7 +77,7 @@ namespace Launcher.Ui
         {
             if (row < 0 || row >= _rows.Count) return;
             _busyRow = row;
-            Efl.evas_object_text_text_set(_rows[row].Text, text);
+            Efl.evas_object_text_text_set(_rows[row].Text, PtBr.Text(text));
             _rows[row].TextH = Efl.evas_object_text_vert_advance_get(_rows[row].Text);
             Changed();
             _rows[row].Key = -1;
