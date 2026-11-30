@@ -8,9 +8,17 @@ CONFIG={
  "volume":(144,40,[0,0,7,3,0,10,7,3],"drive"),
  "mix-brasil":(120,45,[0,7,10,12,5,9,7,3],"bright"),
 }
-def write(path,key):
+CONFIG.update({
+ "disk":(132,43,[0,7,3,10,0,12,7,5],"bright"),
+ "top10":(138,46,[0,3,7,10,12,15,19,12],"drive"),
+ "hits":(128,48,[0,7,12,9,5,7,10,12],"bright"),
+ "bom-dia":(106,50,[0,4,7,9,5,9,12,7],"bright"),
+ "madrugada":(80,45,[0,3,7,10,5,7,12,10],"retro"),
+ "interval":(124,47,[0,7,10,12,3,7,12,0],"bright"),
+})
+def write(path,key,duration=5):
  bpm,root,notes,style=CONFIG[key];beat=60/bpm
- rng=random.Random(193+root);length=5*RATE
+ rng=random.Random(193+root);length=round(duration*RATE)
  left=[0.0]*length;right=[0.0]*length
  def add(start,dur,pan,fn):
   a=int(start*RATE);count=min(int(dur*RATE),length-a)
@@ -27,9 +35,9 @@ def write(path,key):
    return amp*env(t,dur)*s
   add(start,dur,pan,fn)
  # Beat grid, bass, syncopated upper stabs, electronic percussion.
- for i in range(16):
+ for i in range(math.ceil(duration*2/beat)):
   start=.1+i*beat/2
-  if start>=4.05:break
+  if start>=duration-.95:break
   if i%2==0:add(start,.18,0,lambda t:.35*math.exp(-22*t)*math.sin(TAU*(48*t+4*(1-math.exp(-30*t)))))
   if i%4==2:add(start,.12,.12,lambda t:.14*math.exp(-32*t)*(rng.uniform(-1,1)*.8+math.sin(TAU*175*t)*.2))
   add(start+.018,.055,-.25 if i%2 else .25,lambda t:.075*math.exp(-75*t)*rng.uniform(-1,1))
@@ -38,9 +46,9 @@ def write(path,key):
    for k,n in enumerate((root+24+notes[i%len(notes)],root+31+notes[i%len(notes)])):
     tone(start+.03,.16,n,.065,(-.45,.45)[k],style)
  # Rise synchronized with the graphic wipe; resolved chord and short fade.
- add(3.85,.45,0,lambda t:.065*env(t,.45,.12,.09)*rng.uniform(-1,1)*(.5+t))
+ add(duration-1.15,.45,0,lambda t:.065*env(t,.45,.12,.09)*rng.uniform(-1,1)*(.5+t))
  for k,n in enumerate((root,root+12,root+19,root+24)):
-  tone(4.19,.66,n,.10,(-.4,-.15,.15,.4)[k],style)
+  tone(duration-.81,.66,n,.10,(-.4,-.15,.15,.4)[k],style)
  peak=max(max(map(abs,left)),max(map(abs,right)),.001)
  gain=min(1,.70/peak);pcm=bytearray()
  for i in range(length):
@@ -50,4 +58,4 @@ def write(path,key):
 if __name__=="__main__":
  p=argparse.ArgumentParser();p.add_argument("--out",type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  for k in CONFIG:write(a.out/(k+"-bed-v1.wav"),k)
- print("3 original beds + embedded transition FX, 5s stereo")
+ print("Original beds + embedded transition FX, 5s stereo")
