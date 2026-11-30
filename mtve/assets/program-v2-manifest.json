@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "status": "candidate_not_approved",
+  "runtime": "E:/mtve-motion-runtime/renders",
+  "typography": "Arial/Helvetica 700, headline max 150px, subtitle 44px, fit to panel width; center-frame review",
+  "voice": {
+    "file": "flashback-voice-v1.mp3",
+    "sha256": "B4DED4FADAAA3DED38E5007954B5C0A5D049E7F27BCAA02914CECFB262DFC809",
+    "text": "Flashback, na Emetevê.",
+    "provider": "ElevenLabs",
+    "auditioned": false
+  },
+  "programs": [
+    {
+      "id": "flashback",
+      "file": "program-flashback-v2-mix-20261130-135645.mp4",
+      "sha256": "E0D024533BF44B8083D739B59AAEF6F54C9AD6330F71E9A3DE9B9FADCADF94E0",
+      "lufs": -17.9,
+      "true_peak_dbfs": -2,
+      "voice": true,
+      "approved": false,
+      "duration": 5,
+      "resolution": "1920x1080",
+      "fps": 30,
+      "audio": "original procedural bed and FX; AAC 48kHz stereo",
+      "decode": "PASS",
+      "tv_qa": "pending"
+    },
+    {
+      "id": "volume",
+      "file": "program-volume-v2-mix-20261130-135645.mp4",
+      "sha256": "7AAB7BC569AA141DBB826D8A1AEF6833B75AD7F9E3E06BE3490E35BBC58885AC",
+      "lufs": -15.7,
+      "true_peak_dbfs": -5.9,
+      "voice": false,
+      "approved": false,
+      "duration": 5,
+      "resolution": "1920x1080",
+      "fps": 30,
+      "audio": "original procedural bed and FX; AAC 48kHz stereo",
+      "decode": "PASS",
+      "tv_qa": "pending"
+    },
+    {
+      "id": "mix-brasil",
+      "file": "program-mix-brasil-v2-mix-20261130-135645.mp4",
+      "sha256": "F230850ECEC26CCD5867CCDD712EC41AA5D86305A91D824C47C5DDF31A243EDC",
+      "lufs": -15.8,
+      "true_peak_dbfs": -4.5,
+      "voice": false,
+      "approved": false,
+      "duration": 5,
+      "resolution": "1920x1080",
+      "fps": 30,
+      "audio": "original procedural bed and FX; AAC 48kHz stereo",
+      "decode": "PASS",
+      "tv_qa": "pending"
+    }
+  ]
+}
