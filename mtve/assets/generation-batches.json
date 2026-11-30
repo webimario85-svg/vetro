@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "stage": "requested_not_approved",
+  "batches": [
+    {
+      "id": "lote-a",
+      "chat": "https://chatgpt.com/c/6b0d79c7-56fc-83e9-844f-6e0aabc1d4ea",
+      "slots": [
+        "overlays/up-next",
+        "overlays/countdown",
+        "programs/shared/title"
+      ]
+    },
+    {
+      "id": "lote-b",
+      "chat": "https://chatgpt.com/c/6b0d79f2-2aa8-83e9-a204-0bdd41757006",
+      "slots": [
+        "station/bumper-frame",
+        "programs/flashback/opening-frame",
+        "programs/volume/opening-frame"
+      ]
+    },
+    {
+      "id": "lote-c",
+      "chat": "https://chatgpt.com/c/6b0d7a0b-aad0-83e8-b410-0303e4e59cb7",
+      "slots": [
+        "epg/background",
+        "station/interval-frame",
+        "programs/mix-brasil/opening-frame"
+      ]
+    }
+  ],
+  "rules": [
+    "Each slot must be downloaded, visually inspected, checked for transparency if overlay, measured, hashed and approved before changing runtime manifest.",
+    "Static artwork is not an animated bumper.",
+    "No third-party logos or unauthorized media; no automatic TV deploy."
+  ]
+}
