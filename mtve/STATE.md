@@ -60,5 +60,8 @@ TV 1.6.18 installed, installer exit 0, package version verified, Dock active, 1.
 ## M2h - Samsung native preview QA
 Installed 1.6.18 via signed relay, exit 0, version confirmed, Dock active, relay restored off. Launched fresh process; Up opens preview, OK plays, Right selects next. Native logs: ident 4K60 PLAY 19.913 -> TIMEOUT 31.914 (12s, FAIL); Flashback PLAY 48.125 -> FINISHED 53.180, Volume Maximo 70.093 -> 75.159, Mix Brasil 78.388 -> 83.450 (all PASS, 5.05-5.07s). Audio/screen not physically observed; timeout cause not confirmed. Prepared E:\mtve-motion-runtime\renders\mtve-ident-1080p30-mix-v1.mp4 by lossless mux of validated 1080p30 video and same AAC audio, 5s 150 frames, FFmpeg decode PASS, SHA256 52C4E34324AB05A8A27D2B1EF52761F0F02D57CF572CD06C6B247D493F0F4675. Not yet packaged or tested on TV. 4K master preserved; no default bumper replacement or up-next flag activation. Next: candidate 1.6.19 replacing QA ident with 1080p30, exercise native FINISHED, auditory QA for EMETEVÊ, then approve production insertion; program audio still pending. TV left at local preview menu.
 
+## M3a - shadow broadcast director
+Director integrates existing schedule, queue planner and overlay arbiter; program changes at clip boundaries, approved insertions only, per-clip deduplication, up-next/weather cooldown, verified ranking gate. 52 unittest PASS. No native integration or deployment; next replay real observations and port decisions into native player behind opt-in. Full HD ident QA remains pending.
+
 ## Retomada
 Ler este checkpoint, git status/worktree/log e PRs; executar testes; avançar M1b em macrobloco, sem replay de história. Manter arte e áudio em lotes separados, versionar manifesto e hashes. Não publicar resultados fictícios.
