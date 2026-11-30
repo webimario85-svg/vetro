@@ -63,5 +63,8 @@ Installed 1.6.18 via signed relay, exit 0, version confirmed, Dock active, relay
 ## M3a - shadow broadcast director
 Director integrates existing schedule, queue planner and overlay arbiter; program changes at clip boundaries, approved insertions only, per-clip deduplication, up-next/weather cooldown, verified ranking gate. 52 unittest PASS. No native integration or deployment; next replay real observations and port decisions into native player behind opt-in. Full HD ident QA remains pending.
 
+## M3b - native shadow and grade draft
+Native shadow hook compiled in local OmegaTube, zero warnings/errors; source archived here, no native commit or deploy. Grade admin CLI validates contiguous 24h schedule and atomically saves draft JSON; 58 tests PASS. Not a visual panel and not consumed by player yet. Next implement loopback UI and shared schedule contract, then native runtime QA with versioned package.
+
 ## Retomada
 Ler este checkpoint, git status/worktree/log e PRs; executar testes; avançar M1b em macrobloco, sem replay de história. Manter arte e áudio em lotes separados, versionar manifesto e hashes. Não publicar resultados fictícios.
