@@ -17,3 +17,5 @@ Identidade: grafite/preto, magenta neon, azul e ciano; halftone e recortes oblí
 | audio/sfx | WAV PCM 48 kHz | stingers, transições, efeitos |
 
 Canvas lógico NUI 1920x1080, margem de segurança 5%, textos dinâmicos na TV; não rasterizar texto variável. Exportar PNG com transparência real; sprites separadas por finalidade, não colagem. Medir legibilidade na Samsung. Vídeo não pode revelar HDMI durante troca; prioridade: transição > vinheta > ficha > chamada > clima. Apenas uma inserção por vez (marca de canto independente). Não alterar som global; medir LUFS/true peak antes de mixar. Nenhum slot reservado equivale a arquivo pronto. Arquivos futuros: ID estável, caminho, dimensão, duração, SHA-256, origem/licença, aprovação e versão; nada de credenciais.
+
+Locu��o: grafia visual MTV�, pron�ncia EMETEV� (Emetev� nos textos de TTS). Portugu�s brasileiro, sem soletrar. Validar por escuta, n�o apenas pelo texto. M�sica instrumental original sem imitar temas conhecidos.
