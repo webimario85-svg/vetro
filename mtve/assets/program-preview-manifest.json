@@ -1,0 +1,43 @@
+{
+    "schema":  1,
+    "programs":  [
+                     {
+                         "file":  "program-flashback-1080p-30-20261130-113044.mp4",
+                         "sha256":  "42BDCA87647BAE7E194C1623A35B00190610E76E191076ADD10BE65908287C11",
+                         "status":  "render_decode_pass_center_frame_reviewed",
+                         "duration":  5,
+                         "fps":  30,
+                         "resolution":  "1920x1080",
+                         "audio":  false,
+                         "approved":  false
+                     },
+                     {
+                         "file":  "program-mix-brasil-1080p-30-20261130-113044.mp4",
+                         "sha256":  "FF14D237F5123CD3064428B8C97813C9D258D54FEAE788AF8188A56498D4F941",
+                         "status":  "render_decode_pass_center_frame_reviewed",
+                         "duration":  5,
+                         "fps":  30,
+                         "resolution":  "1920x1080",
+                         "audio":  false,
+                         "approved":  false
+                     },
+                     {
+                         "file":  "program-volume-1080p-30-20261130-113044.mp4",
+                         "sha256":  "4E77E253D3A19E58349944227461D82DC43E6DC51C40166C8EC52854793FE746",
+                         "status":  "render_decode_pass_center_frame_reviewed",
+                         "duration":  5,
+                         "fps":  30,
+                         "resolution":  "1920x1080",
+                         "audio":  false,
+                         "approved":  false
+                     }
+                 ],
+    "tv_ident_qa":  {
+                        "sha256":  "B361E1AD085E105497C34DB486B237645587FEFEDCF12573FABF20C04B53603C",
+                        "transfer":  "PASS",
+                        "demux_parse":  "PASS",
+                        "decoder":  "not_tested",
+                        "screen_audio":  "not_tested",
+                        "deployed":  false
+                    }
+}

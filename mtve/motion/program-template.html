@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>MTVÊ | Program ident</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15171b;color:white;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#191b20}
+#art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shade{position:absolute;inset:0;background:#14161b;opacity:.18}
+#panel{position:absolute;left:380px;top:346px;width:1160px;height:388px;background:#2d3037;transform:skewX(-16deg);box-shadow:18px 20px #08090b}
+#accent{position:absolute;left:386px;top:322px;width:680px;height:42px;background:__ACCENT__;transform:skewX(-16deg)}
+#stripe{position:absolute;right:365px;bottom:318px;width:580px;height:35px;background:#00e6ff;transform:skewX(-16deg)}
+#headline{position:absolute;left:440px;right:440px;top:427px;text-align:center;font-weight:900;font-size:112px;line-height:1.05;letter-spacing:-3px;text-transform:uppercase;white-space:nowrap}
+#sub{position:absolute;left:440px;right:440px;top:580px;text-align:center;font-size:28px;font-weight:700;letter-spacing:6px;text-transform:uppercase}
+#logo{position:absolute;right:110px;top:74px;width:230px;height:129px;object-fit:contain}
+#badge{position:absolute;left:440px;top:385px;font-size:24px;letter-spacing:5px;color:#fff;font-weight:bold}
+#bars{position:absolute;left:443px;bottom:365px;display:flex;align-items:end;gap:8px;height:45px}
+#bars i{width:12px;background:__ACCENT__;transform-origin:bottom}
+#wipe{position:absolute;inset:0;background:__ACCENT__;visibility:hidden}
+#end{position:absolute;inset:0;background:#15171b;visibility:hidden}
+</style></head><body>
+<div id="stage" data-composition-id="program-ident" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<img id="art" src="assets/art.png"><div id="shade"></div><div id="panel"></div><div id="accent"></div><div id="stripe"></div><img id="logo" src="assets/logo.png" alt="MTVÊ"><div id="badge">NO AR</div><div id="headline">__TITLE__</div><div id="sub">__SUBTITLE__</div><div id="bars"><i style="height:18px"></i><i style="height:34px"></i><i style="height:23px"></i><i style="height:42px"></i><i style="height:30px"></i></div><div id="wipe"></div><div id="end"></div>
+</div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.from("#art",{scale:1.16,duration:1.2,ease:"power3.out"},0)
+.from("#panel",{x:-1600,duration:.65,ease:"expo.out"},.1)
+.from("#accent",{x:-1100,duration:.5,ease:"power3.out"},.22)
+.from("#stripe",{x:1100,duration:.5,ease:"power3.out"},.3)
+.from("#headline",{y:48,opacity:0,scale:.93,duration:.48,ease:"power3.out"},.53)
+.from("#sub",{opacity:0,y:20,duration:.4},.85)
+.from("#badge",{opacity:0,duration:.25},.75)
+.from("#logo",{opacity:0,scale:.8,duration:.5},.3)
+.from("#bars i",{scaleY:0,stagger:.05,duration:.3},.9)
+.to("#bars i",{scaleY:.35,duration:.25,stagger:.06,repeat:7,yoyo:true},1.3)
+.to("#art",{scale:1.035,duration:2.8,ease:"none"},1.2)
+.fromTo("#wipe",{xPercent:-100,visibility:"visible"},{xPercent:0,duration:.45,ease:"power3.inOut",immediateRender:false},4.15)
+.fromTo("#end",{xPercent:-100,visibility:"visible"},{xPercent:0,duration:.45,ease:"power3.inOut",immediateRender:false},4.5);
+window.__timelines["program-ident"]=tl;</script></body></html>

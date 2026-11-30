@@ -15,3 +15,7 @@ O runtime usa E:\mtve-motion-runtime para evitar ocupar D:. O Chrome instalado f
 - 1080p30 é o piloto. 4K60 é objetivo sujeito a benchmark de render e teste real de decodificação na Samsung.
 - Vinheta de 5s é protótipo silencioso; não é master. Grafismos procedurais e marca existente; os nove assets gerados via Opera ainda aguardam transferência/validação. Não usar uma imagem de grade como sprite.
 - Produzir trilhas, stingers e locução no ElevenLabs em abas do Opera; consentimento e licença verificados. Aprovação visual/sonora antes de trocar a vinheta instalada.
+
+## Programas
+`render-programs.ps1` confere os hashes das artes no intake-manifest e produz Flashback, Volume Maximo e Mix Brasil a partir de program-template.html/programs.json. Preview 1080p30 de 5s, sem audio, com logo existente e texto dinamico. Os titulos e chamadas sao candidatos editoriais. O gate de audio e visual na TV permanece obrigatorio.
+`serve-tv-qa.py` entrega apenas um MP4 de QA a um IP privado especifico, fecha apos entrega ou prazo. Teste de recepcao, SHA256, qtdemux, h264parse/aacparse para fakesink, sem renderizar tela, sem trocar app nem persistir arquivo na TV. Nao equivale a teste do decoder/alto-falante.

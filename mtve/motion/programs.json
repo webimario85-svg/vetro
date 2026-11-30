@@ -1,0 +1,23 @@
+[
+  {
+    "id": "flashback",
+    "title": "Flashback",
+    "subtitle": "O tempo passa. Os clipes ficam.",
+    "accent": "#ff008c",
+    "slot": "programs/flashback/opening-frame"
+  },
+  {
+    "id": "volume",
+    "title": "Volume Máximo",
+    "subtitle": "Aumente o som",
+    "accent": "#0088ff",
+    "slot": "programs/volume/opening-frame"
+  },
+  {
+    "id": "mix-brasil",
+    "title": "Mix Brasil",
+    "subtitle": "Música feita por aqui",
+    "accent": "#ff008c",
+    "slot": "programs/mix-brasil/opening-frame"
+  }
+]
