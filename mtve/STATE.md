@@ -26,5 +26,8 @@ Tunarr (https://github.com/chrisbenincasa/tunarr), ErsatzTV (https://github.com/
 ## QA comprovado
 19 testes PASS (motor e HTTP/SQLite), manifesto JSON válido, prévia real local de 10 clipes com 6 BR e 4 fallback fora do bloco por insuficiência de seeds. Sem deploy ou mudança de fila. A integração em produção e o visual do widget seguem pendentes.
 
+## M1b - observacao real
+24 testes PASS. capture-observations.ps1 + observer.py leram log real da Samsung sem mudar o player: 12 primeiros frames confirmados, 12 IDs encontrados no catalogo, nenhum nas 15 seeds; segunda importacao inseriu zero duplicados. Oito tentativas LOGIN_REQUIRED; nao tentar contornar o bloqueio do provedor. Horarios estimados pelo mtime e offset; nenhum candidato promovido. SQLite local e relatorio fora do Git. A fila sombra sugeriu 10 clipes (6 BR, 4 fallback), nao enviada ao player. Proximo: validar acesso autorizado aos clipes e aprovar catalogo suficiente; depois integrar cliente de fila assincrono com fallback. Captura e importacao sob demanda, nao servico continuo.
+
 ## Retomada
 Ler este checkpoint, git status/worktree/log e PRs; executar testes; avançar M1b em macrobloco, sem replay de história. Manter arte e áudio em lotes separados, versionar manifesto e hashes. Não publicar resultados fictícios.
