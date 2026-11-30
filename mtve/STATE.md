@@ -1,0 +1,30 @@
+# MTVÊ — checkpoint único
+
+## Objetivo e regras
+Emissora musical local para Samsung Tizen, baseada no player existente. Notebook hospeda cache, programação e controle; TV reproduz e renderiza. Nenhum deploy automático, alteração do Dock, catálogo ativo ou do OmegaTube upstream por esta branch. Preservar direitos/licenças e termos dos provedores; nenhum download de clipe por este motor. Não apresentar ranking editorial como ranking histórico.
+
+## Macroblocos e gates
+| Marco | Escopo | Gate |
+|---|---|---|
+| M1 / 1.7 | grade por hora, motor de rotação, gêneros, décadas, região, separação de artista e faixa; histórico persistente, API de programação em modo sombra, integração TV com fallback | testes determinísticos, catálogo autorizado, logs de decisões, offline/falha de rede, reprodução real |
+| M2 / 1.8 | máquina de estados de inserções (ficha, vinheta, clima, chamadas), pacote de identidade, variantes por bloco e horários, Top 10 apenas com fonte validada | sem sobreposições, clips não interrompidos, áudio sem picos, captura real |
+| M3 / 1.9 | painel local responsivo iPhone, no ar, fila, favoritos, histórico, pedidos por QR, autenticação LAN e rate limit | sem exposição pública, ações idempotentes, testes de permissões e dispositivo |
+| M4 / 2.0 | Brasil, Rock, 80s, 90s, 2000s, Acústicos; grade por canal, EPG agora/próximo e navegação remota | troca estável, catálogo suficiente, programação coerente |
+| M5 / 2.1 | volume consistente (sem alterar global da TV), CRT/VHS opcional, telemetria local e recuperação | comparação A/B, latência, uso memória, soak test e rollback |
+
+## Estado atual — 30/11/2026
+- Base TV instalada: MTVÊ 1.6.16; clima conectado ao cache, teste visual anterior inconclusivo (HTTP 503 e janela perdida). Não marcar visual PASS.
+- Vetro fork: branch feature/mtve-broadcast, worktree isolado. Não tocar na branch feature/music-home-native nem em OmegaTube local/vetro-music-native (upstream AGENTS pede não commitar).
+- M1a: engine/scheduler.py e CLI preview.py, oito blocos cobrindo 24h, allowlist explícita, fallback registrado. Lista de 15 seeds legadas usada apenas na prévia local; não comprova direitos ou disponibilidade. 7.884 candidatos (official=null) não são admitidos automaticamente. Rank status editorial, sem alegação de posição histórica.
+- M1b parcial: engine/shadow.py implementa SQLite, eventos idempotentes e API /program, /plays e /health restrita a loopback; testes HTTP reais locais. Não conectado à TV, não recebe reprodução real. Próximo: integração assíncrona com fallback na TV e validação sem alterar fila ativa.
+- M2: contrato de mídia em assets/README.md e manifest.json; espaços reservados, sem arte/áudio novos nesta etapa. Produção de imagens originais no ChatGPT; narração/música/SFX originais ou licenciados no ElevenLabs; verificar plano/licenças e consentimento de voz. Aprovação visual/auditiva antes de incorporar.
+- Sem chave, token, endereço privado, banco, pacote assinado, clipes ou credenciais neste Git.
+
+## Referências de benchmark (não dependências)
+Tunarr (https://github.com/chrisbenincasa/tunarr), ErsatzTV (https://github.com/ErsatzTV/legacy), AzuraCast (https://github.com/AzuraCast/AzuraCast), Retro-TV (https://github.com/tsali/retro-tv), Spincycle (https://github.com/davisc01/spincycle), OmegaTube (https://github.com/IIyn/omegatube), libretro shaders (https://github.com/libretro/slang-shaders). Avaliar licença/compatibilidade antes de reaproveitar código.
+
+## QA comprovado
+19 testes PASS (motor e HTTP/SQLite), manifesto JSON válido, prévia real local de 10 clipes com 6 BR e 4 fallback fora do bloco por insuficiência de seeds. Sem deploy ou mudança de fila. A integração em produção e o visual do widget seguem pendentes.
+
+## Retomada
+Ler este checkpoint, git status/worktree/log e PRs; executar testes; avançar M1b em macrobloco, sem replay de história. Manter arte e áudio em lotes separados, versionar manifesto e hashes. Não publicar resultados fictícios.

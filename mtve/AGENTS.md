@@ -1,0 +1,2 @@
+# MTVÊ work area
+Read STATE.md and real Git status/worktrees/PRs before changes. One checkpoint, bounded logs, testable macroblocks. Do not touch upstream OmegaTube or deployed TV without integration QA; no secrets, local addresses, binaries or media without rights in git. Only explicitly approved media enter the new planner. Keep visual/audio slots pending until generated, reviewed and hashed.

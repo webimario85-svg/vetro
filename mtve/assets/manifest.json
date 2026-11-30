@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "canvas": {
+    "logical": [
+      1920,
+      1080
+    ],
+    "master": [
+      3840,
+      2160
+    ]
+  },
+  "slots": [
+    {
+      "id": "station/bumper",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "programs/{id}/opening",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "programs/{id}/title",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "overlays/up-next",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "overlays/weather",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "overlays/countdown",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "epg/background",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "channels/{id}/logo",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "audio/voice",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "audio/music",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    },
+    {
+      "id": "audio/sfx",
+      "status": "reserved",
+      "path": null,
+      "sha256": null,
+      "license": null,
+      "approved": false
+    }
+  ],
+  "priority": [
+    "transition",
+    "bumper",
+    "credits",
+    "up-next",
+    "weather"
+  ]
+}
