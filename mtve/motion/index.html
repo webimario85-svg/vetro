@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080"><title>MTVE | Station ident</title>
+<script src="vendor/gsap.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#101114;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#191b20;font-family:Arial,Helvetica,sans-serif;color:white}
+.layer{position:absolute;inset:0;overflow:hidden}
+#grid{position:absolute;inset:0;background-image:radial-gradient(#3a3e47 1.7px,transparent 1.7px);background-size:16px 16px;opacity:.38}
+#slab{position:absolute;left:180px;top:186px;width:1550px;height:704px;background:#2d3037;transform:skewX(-19deg);box-shadow:30px 35px #0a0a0b}
+#pink,#blue,#cyan{position:absolute;transform:skewX(-21deg);height:180px;width:920px}
+#pink{top:100px;left:130px;background:#ff008c}
+#blue{right:100px;top:206px;background:#0088ff;height:108px;width:600px}
+#cyan{left:445px;bottom:104px;background:#00e6ff;height:95px;width:1150px}
+#dots{position:absolute;left:74px;top:410px;width:430px;height:430px;background-color:#00e6ff;background-image:radial-gradient(#101114 6px,transparent 7px);background-size:29px 29px;transform:skewX(-21deg)}
+#logo{position:absolute;left:548px;top:297px;width:824px;height:464px;object-fit:contain}
+#eyebrow{position:absolute;left:250px;top:130px;font-size:29px;font-weight:bold;letter-spacing:8px;color:#121216}
+#tag{position:absolute;bottom:135px;right:338px;font-size:31px;letter-spacing:6px;font-weight:bold;color:#121216}
+#ticks{position:absolute;left:135px;bottom:126px;display:flex;gap:9px;align-items:end;height:90px}
+#ticks i{display:block;width:16px;background:#fff;transform-origin:bottom}
+#wipe{position:absolute;inset:0;background:#ff008c;visibility:hidden}
+#wipe2{position:absolute;inset:0;background:#101114;visibility:hidden}
+</style></head><body>
+<div id="stage" data-composition-id="mtve-ident" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+<div class="layer"><div id="grid"></div><div id="dots"></div><div id="slab"></div><div id="pink"></div><div id="blue"></div><div id="cyan"></div>
+<div id="eyebrow">SINAL MUSICAL</div><img id="logo" src="assets/logo.png" alt="MTVÊ"><div id="tag">A MÚSICA NÃO PARA.</div>
+<div id="ticks"><i style="height:32px"></i><i style="height:55px"></i><i style="height:22px"></i><i style="height:78px"></i><i style="height:43px"></i><i style="height:65px"></i><i style="height:30px"></i></div></div>
+<div id="wipe"></div><div id="wipe2"></div>
+</div><script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.from("#grid",{opacity:0,duration:.3},0)
+.from("#dots",{x:-500,opacity:0,duration:.55,ease:"power3.out"},.04)
+.from("#slab",{x:-1700,duration:.58,ease:"expo.out"},.12)
+.from("#pink",{x:-1300,duration:.55,ease:"expo.out"},.2)
+.from("#blue",{x:1200,duration:.55,ease:"expo.out"},.31)
+.from("#cyan",{x:-1800,duration:.6,ease:"expo.out"},.39)
+.from("#logo",{scale:1.7,y:80,opacity:0,duration:.76,ease:"back.out(1.45)"},.56)
+.from("#eyebrow",{x:-110,opacity:0,duration:.35},.72)
+.from("#tag",{x:110,opacity:0,duration:.5},1.08)
+.from("#ticks i",{scaleY:0,duration:.34,stagger:.06,ease:"power2.out"},.88)
+.to("#ticks i",{scaleY:.35,duration:.35,stagger:{each:.04,from:"center"},repeat:5,yoyo:true,ease:"sine.inOut"},1.42)
+.to("#logo",{scale:1.04,duration:2.4,ease:"none"},1.4)
+.fromTo("#wipe",{xPercent:-100,visibility:"visible"},{xPercent:0,duration:.45,ease:"power3.inOut",immediateRender:false},4.17)
+.fromTo("#wipe2",{xPercent:-100,visibility:"visible"},{xPercent:0,duration:.45,ease:"power3.inOut",immediateRender:false},4.5);
+window.__timelines["mtve-ident"]=tl;
+</script></body></html>
