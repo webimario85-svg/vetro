@@ -51,7 +51,7 @@ class TV:
         # No user strings enter the shell except validated hash and base64 payload.
         token=base64.b64encode(data).decode("ascii") if data is not None else ""
         target=revision(data)
-        command='set -e; pkgcmd -l | grep org.vetromusic.native | grep -q "version \\[1.6.21\\]"; d=/home/owner/apps_rw/org.vetromusic.native/data; p="$d/mtve-grade-live.tsv"; exec 9>"$d/.mtve-grade.lock"; flock -x 9; actual=default; if test -f "$p"; then actual=$(sha256sum "$p" | cut -d " " -f 1); fi; test "$actual" = "'+expected+'"; '
+        command='set -e; pkgcmd -l | grep org.vetromusic.native | grep -Fq -e "version [1.6.21]" -e "version [1.6.22]"; d=/home/owner/apps_rw/org.vetromusic.native/data; p="$d/mtve-grade-live.tsv"; exec 9>"$d/.mtve-grade.lock"; flock -x 9; actual=default; if test -f "$p"; then actual=$(sha256sum "$p" | cut -d " " -f 1); fi; test "$actual" = "'+expected+'"; '
         if data is None: command+='rm -f "$p"; echo default'
         else: command+='tmp=$(mktemp "$d/.grade.XXXXXX"); trap \'rm -f "$tmp"\' EXIT; printf %s "'+token+'" | base64 -d > "$tmp"; test "$(sha256sum "$tmp" | cut -d " " -f 1)" = "'+target+'"; chmod 644 "$tmp"; mv -f "$tmp" "$p"; sha256sum "$p" | cut -d " " -f 1'
         if self.exec(command)!=target: raise RuntimeError("TV revision not acknowledged")
