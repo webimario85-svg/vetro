@@ -64,9 +64,9 @@ def fit(c,b):
         if not any(norm(g) in genres for g in b.genres): return False
     return True
 
-def plan(catalog,allowed,local,history=(),count=10):
+def plan(catalog,allowed,local,history=(),count=10,selected_block=None):
     if not 1<=count<=40: raise ValueError("count must be 1..40")
-    b=block_at(local); pool=eligible(catalog,set(allowed))
+    default=block_at(local); b=selected_block or default; pool=eligible(catalog,set(allowed))
     if not pool: raise ValueError("no eligible clips")
     seed=int.from_bytes(hashlib.sha256((local.date().isoformat()+":"+b.key).encode()).digest()[:8],"big")
     rng=random.Random(seed)
