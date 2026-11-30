@@ -1,0 +1,130 @@
+{
+    "schema":  1,
+    "visuals":  [
+                    {
+                        "slot":  "overlays/up-next",
+                        "relative_path":  "incoming/lote-a/1.png",
+                        "width":  1942,
+                        "height":  809,
+                        "pixel_format":  "Format32bppArgb",
+                        "corner_alpha":  0,
+                        "sha256":  "C9EAB1587E74A4E3A7B7FF0700D487B4AF63AD8FF6C9A24BD031BA4BAD2671E7",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "overlays/countdown",
+                        "relative_path":  "incoming/lote-a/2.png",
+                        "width":  1942,
+                        "height":  809,
+                        "pixel_format":  "Format32bppArgb",
+                        "corner_alpha":  0,
+                        "sha256":  "6D02879C3E19811FF8C2FA1A7E285BD05735F5E94E7D09D6C28ADD61ECA5AA50",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "programs/shared/title",
+                        "relative_path":  "incoming/lote-a/3.png",
+                        "width":  1942,
+                        "height":  809,
+                        "pixel_format":  "Format32bppArgb",
+                        "corner_alpha":  0,
+                        "sha256":  "7A28161C24E0F8CC324E2410A3A4835B8BE60D89184F75AABAF69824A2A3848B",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "station/bumper-frame",
+                        "relative_path":  "incoming/lote-b/1.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "FBCD87EB5404D7851031776A18F79185B671F1B1B12CE2EACB0810C6350B343F",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "programs/flashback/opening-frame",
+                        "relative_path":  "incoming/lote-b/2.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "49F20D88AD12030B6A741E04889D8CF61A4C57E6A477D4AA01C1406F6F4D22A4",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "programs/volume/opening-frame",
+                        "relative_path":  "incoming/lote-b/3.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "BFB37AC8511F49321BCA0878D61AAD7CB147A6E0307B16EE6CAFC0B2CE912841",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "epg/background",
+                        "relative_path":  "incoming/lote-c/1.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "D69FA1476DE6154D35B9A8D620EA13E875C2201DC09F534968B23D0D76CB9E2A",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "station/interval-frame",
+                        "relative_path":  "incoming/lote-c/2.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "29DA71CBCE1F130CEF6CC741E0FEB5E07AEF0D8808820349F479E4ADB12317B1",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    },
+                    {
+                        "slot":  "programs/mix-brasil/opening-frame",
+                        "relative_path":  "incoming/lote-c/3.png",
+                        "width":  1672,
+                        "height":  941,
+                        "pixel_format":  "Format24bppRgb",
+                        "corner_alpha":  255,
+                        "sha256":  "4C550411895472C61AD1302ED1257A67C28CA193F29E6AF3E5D526EDA4FE7DAD",
+                        "status":  "imported_visual_preview_checked",
+                        "approved":  false
+                    }
+                ],
+    "audio":  [
+                  {
+                      "relative_path":  "incoming/audio/mtve-flash.wav",
+                      "sha256":  "6F1D2773C90A089BA43B71D32C2068D982F2989CAE17FDF49A824B64080E273E",
+                      "status":  "imported_not_auditioned",
+                      "approved":  false
+                  },
+                  {
+                      "relative_path":  "incoming/audio/ident-voice.mp3",
+                      "sha256":  "22AF3B7555BFAED550BF2A51AAF9144ED6F0A6F4275D3CF737E57C4EF30B3E5B",
+                      "status":  "imported_not_auditioned",
+                      "approved":  false
+                  }
+              ],
+    "render":  {
+                   "file":  "mtve-ident-4k60-mix-v1.mp4",
+                   "sha256":  "B361E1AD085E105497C34DB486B237645587FEFEDCF12573FABF20C04B53603C",
+                   "duration":  5,
+                   "fps":  60,
+                   "resolution":  "3840x2160",
+                   "audio":  "AAC 48000 Hz stereo",
+                   "integrated_lufs":  -16.2,
+                   "true_peak_dbfs":  -3,
+                   "status":  "technical_qa_pass_not_deployed",
+                   "approved":  false
+               }
+}
