@@ -11,8 +11,12 @@ class EditorialExportTests(unittest.TestCase):
  def test_verified_but_insufficient(self):
   result=build({"candidates":[self.r,self.r]},[self.a]);self.assertEqual(result["approved"],1);self.assertFalse(result["ready"])
  def test_static(self):
-  frame=Image.new("RGB",(120,90),"red")
+  frame=Image.new("RGB",(120,90),"red"); frame.paste("blue",(0,0,60,90))
   self.assertEqual(compare([frame]*3)["status"],"suspected_static")
  def test_diverse(self):
   frames=[Image.new("RGB",(120,90),c) for c in ("black","red","white")]
   self.assertEqual(compare(frames)["status"],"diverse_thumbnails");self.assertFalse(compare(frames)["actual_video_verified"])
+
+ def test_blank_thumbnails(self):
+  frame=Image.new("RGB",(120,90),"black")
+  self.assertEqual(compare([frame]*3)["status"],"blank_thumbnails")

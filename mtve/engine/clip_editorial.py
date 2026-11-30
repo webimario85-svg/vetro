@@ -3,12 +3,12 @@ import argparse,collections,json,re
 from pathlib import Path
 from scheduler import norm,parse_seeds
 from grade_admin import atomic_write
-BAD=re.compile(r"\b(?:lyrics?|lyric video|letra|legendado|subtitles?|karaoke|official audio|audio only|album audio|art track|visuali[sz]er|static image|cover art|bootleg|fan ?(?:made|video)|reaction|react|live|ao vivo|en vivo|concert|full album|acoustic session|unplugged|making of|behind the scenes|piores clipes|performance|remix|amv|nightcore|sped up|slowed)\b")
+BAD=re.compile(r"\b(?:lyrics?|lyric video|letra|legendado|subtitles?|karaoke|official audio|audio only|album audio|art track|visuali[sz]er|pseudo video|static image|cover art|bootleg|fan ?(?:made|video)|reaction|react|live|ao vivo|en vivo|concert|full album|acoustic session|unplugged|making of|behind the scenes|piores clipes|performance|remix|amv|nightcore|sped up|slowed)\b")
 EXPLICIT=re.compile(r"\b(?:official (?:hd |4k |full hd )?(?:music )?video|(?:music )?video oficial|clipe oficial|video clipe|videoclipe oficial|official music video|video clip)\b")
 LABELS={"roadrunner records","warner music brasil","sony music brasil","universal music brasil","deck","sub pop"}
 def compact(x):return norm(x).replace(" ","")
 def historical(row):
-    return row.get("reference_section")=="documented_airplay_claim" or row.get("mtvbrasil_reference")=="documented_airplay_claim"
+    return bool(row.get("historical_evidence")) or row.get("reference_section")=="documented_airplay_claim" or row.get("mtvbrasil_reference")=="documented_airplay_claim"
 def assess(seed,row,metadata,review,manual):
     # IDs are joined explicitly; a historic SONG is not proof of an exact upload.
     m=metadata if metadata.get("id")==seed["id"] else {}
@@ -41,8 +41,11 @@ def run(seeds,catalog,meta,review,manual):
         # Missing row or mismatched catalog identity never lends provenance.
         if compact(row.get("artist"))!=compact(s["artist"]) or compact(row.get("title"))!=compact(s["title"]):row={}
         status=assess(s,row,meta.get(ident,{}),review.get(ident,{}),manual.get(ident,{}))
+        e=manual.get(ident,{})
+        if status=="official_video_candidate" and e.get("id")==ident and compact(e.get("artist"))==compact(s["artist"]) and compact(e.get("song"))==compact(s["title"]) and e.get("region") in ("BR","INT"):
+            s={**s,"region":e["region"]}
         counts[status]+=1
-        rows.append({**s,"status":status,"approved":False,"historical_source":"https://wantmymtv.org/channels/mtvbrasil/" if historical(row) else manual.get(ident,{}).get("historical_source"),"video_url":"https://www.youtube.com/watch?v="+ident})
+        rows.append({**s,"status":status,"approved":False,"historical_source":(row.get("historical_evidence") or [{"url":"https://wantmymtv.org/channels/mtvbrasil/"}])[0]["url"] if historical(row) else manual.get(ident,{}).get("historical_source"),"video_url":"https://www.youtube.com/watch?v="+ident})
     return {"schema":1,"total":len(rows),"counts":dict(counts),"approved":0,"candidates":[r for r in rows if r["status"]=="official_video_candidate"],"rows":rows}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--seeds",type=Path,required=True);p.add_argument("--catalog",type=Path,required=True);p.add_argument("--metadata",type=Path,required=True);p.add_argument("--review",type=Path,required=True);p.add_argument("--manual",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()

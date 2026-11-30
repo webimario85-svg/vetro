@@ -1,0 +1,414 @@
+{
+    "schema":  1,
+    "note":  "Song-level historical references, not proof of exact video upload. VMB nomination differs from broadcast evidence. No new ranking inferred.",
+    "sources":  [
+                    {
+                        "url":  "https://exame.com/casual/com-novo-programa-mtv-volta-a-apostar-em-votacao-de-clipes/",
+                        "kind":  "disk_rank_report",
+                        "event":  "Disk MTV 1990-10-22 / 2006-12-15",
+                        "songs":  [
+                                      [
+                                          "Marina Lima",
+                                          "Garota de Ipanema"
+                                      ],
+                                      [
+                                          "Billy Idol",
+                                          "Cradle of Love"
+                                      ],
+                                      [
+                                          "Engenheiros do Hawaii",
+                                          "Era um Garoto que Como Eu Amava os Beatles e os Rolling Stones"
+                                      ],
+                                      [
+                                          "Christina Aguilera",
+                                          "Hurt"
+                                      ],
+                                      [
+                                          "Pitty",
+                                          "Na Sua Estante"
+                                      ],
+                                      [
+                                          "Robbie Williams",
+                                          "Rudebox"
+                                      ]
+                                  ]
+                    },
+                    {
+                        "url":  "https://pt.wikipedia.org/wiki/Top_20_Brasil",
+                        "kind":  "anniversary_poll_report",
+                        "event":  "Top 20 Anos MTV 2010-10-20",
+                        "songs":  [
+                                      [
+                                          "t.A.T.u.",
+                                          "All The Things She Said"
+                                      ],
+                                      [
+                                          "Radiohead",
+                                          "Creep"
+                                      ],
+                                      [
+                                          "Evanescence",
+                                          "Call Me When You\u0027re Sober"
+                                      ],
+                                      [
+                                          "My Chemical Romance",
+                                          "Helena"
+                                      ],
+                                      [
+                                          "Sandy \u0026 Junior",
+                                          "A Lenda"
+                                      ],
+                                      [
+                                          "Marilyn Manson",
+                                          "The Beautiful People"
+                                      ],
+                                      [
+                                          "Rihanna",
+                                          "Umbrella"
+                                      ],
+                                      [
+                                          "Oasis",
+                                          "Wonderwall"
+                                      ],
+                                      [
+                                          "Spice Girls",
+                                          "Say You\u0027ll Be There"
+                                      ],
+                                      [
+                                          "U2",
+                                          "One"
+                                      ],
+                                      [
+                                          "Raimundos",
+                                          "Mulher de Fases"
+                                      ],
+                                      [
+                                          "Madonna",
+                                          "Ray of Light"
+                                      ],
+                                      [
+                                          "Blink-182",
+                                          "All the Small Things"
+                                      ],
+                                      [
+                                          "Katy Perry",
+                                          "I Kissed a Girl"
+                                      ],
+                                      [
+                                          "Bon Jovi",
+                                          "Always"
+                                      ],
+                                      [
+                                          "Pitty",
+                                          "Máscara"
+                                      ],
+                                      [
+                                          "Beyoncé",
+                                          "Single Ladies"
+                                      ],
+                                      [
+                                          "Michael Jackson",
+                                          "Black or White"
+                                      ],
+                                      [
+                                          "Britney Spears",
+                                          "Toxic"
+                                      ]
+                                  ]
+                    },
+                    {
+                        "url":  "https://mundomtv.wordpress.com/vmb-pedia/vmb-1995/",
+                        "kind":  "vmb_nomination_report",
+                        "event":  "VMB 1995",
+                        "songs":  [
+                                      [
+                                          "Pato Fu",
+                                          "Sobre o Tempo"
+                                      ],
+                                      [
+                                          "Chico Science \u0026 Nação Zumbi",
+                                          "Da Lama ao Caos"
+                                      ],
+                                      [
+                                          "Mundo Livre S/A",
+                                          "Livre Iniciativa"
+                                      ],
+                                      [
+                                          "Planet Hemp",
+                                          "Legalize Já"
+                                      ],
+                                      [
+                                          "Marisa Monte",
+                                          "Segue o Seco"
+                                      ],
+                                      [
+                                          "Nando Reis",
+                                          "A Fila"
+                                      ],
+                                      [
+                                          "Os Paralamas do Sucesso",
+                                          "Uma Brasileira"
+                                      ],
+                                      [
+                                          "Raimundos",
+                                          "Bê a Bá"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Te Ver"
+                                      ],
+                                      [
+                                          "Arnaldo Antunes",
+                                          "Alegria"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "É Proibido Fumar"
+                                      ],
+                                      [
+                                          "Barão Vermelho",
+                                          "Daqui Por Diante"
+                                      ],
+                                      [
+                                          "Cidade Negra",
+                                          "Sombra da Maldade"
+                                      ],
+                                      [
+                                          "Cássia Eller",
+                                          "Malandragem"
+                                      ],
+                                      [
+                                          "Lulu Santos",
+                                          "Tudo Igual"
+                                      ],
+                                      [
+                                          "Djavan",
+                                          "Sem Saber"
+                                      ],
+                                      [
+                                          "Zélia Duncan",
+                                          "Tempestade"
+                                      ],
+                                      [
+                                          "Gabriel o Pensador",
+                                          "175 Nada Especial"
+                                      ]
+                                  ]
+                    },
+                    {
+                        "url":  "https://pt.wikipedia.org/wiki/MTV_Video_Music_Brasil_de_clipe_do_ano",
+                        "kind":  "vmb_nomination_report",
+                        "event":  "VMB 1996–2009 selected nominees and winners",
+                        "songs":  [
+                                      [
+                                          "Os Paralamas do Sucesso",
+                                          "Lourinha Bombril"
+                                      ],
+                                      [
+                                          "Barão Vermelho",
+                                          "Vem Quente Que Eu Estou Fervendo"
+                                      ],
+                                      [
+                                          "Chico Science e Nação Zumbi",
+                                          "Manguetown"
+                                      ],
+                                      [
+                                          "Raimundos",
+                                          "I Saw You Saying"
+                                      ],
+                                      [
+                                          "Os Paralamas do Sucesso",
+                                          "Busca Vida"
+                                      ],
+                                      [
+                                          "Carlinhos Brown",
+                                          "A Namorada"
+                                      ],
+                                      [
+                                          "Karnak",
+                                          "Alma Não Tem Cor"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Uma Partida de Futebol"
+                                      ],
+                                      [
+                                          "Os Paralamas do Sucesso",
+                                          "Ela Disse Adeus"
+                                      ],
+                                      [
+                                          "Racionais MC\u0027s",
+                                          "Diário de um Detento"
+                                      ],
+                                      [
+                                          "Cidade Negra",
+                                          "Realidade Virtual"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Mandrake e os Cubanos"
+                                      ],
+                                      [
+                                          "Caetano Veloso",
+                                          "Sozinho"
+                                      ],
+                                      [
+                                          "Capital Inicial",
+                                          "O Mundo"
+                                      ],
+                                      [
+                                          "Otto",
+                                          "Bob"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "A Minha Alma (A Paz Que Eu Não Quero)"
+                                      ],
+                                      [
+                                          "Ira!",
+                                          "Bebendo Vinho"
+                                      ],
+                                      [
+                                          "Lenine",
+                                          "Paciência"
+                                      ],
+                                      [
+                                          "Marisa Monte",
+                                          "Amor I Love You"
+                                      ],
+                                      [
+                                          "Pato Fu",
+                                          "Made in Japan"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "O Que Sobrou do Céu"
+                                      ],
+                                      [
+                                          "Charlie Brown Jr.",
+                                          "Rubão, o Dono do Mundo"
+                                      ],
+                                      [
+                                          "Gabriel o Pensador",
+                                          "Até Quando?"
+                                      ],
+                                      [
+                                          "Sandy \u0026 Junior",
+                                          "Enrosca"
+                                      ],
+                                      [
+                                          "Titãs",
+                                          "Epitáfio"
+                                      ],
+                                      [
+                                          "Charlie Brown Jr.",
+                                          "Hoje Eu Acordei Feliz"
+                                      ],
+                                      [
+                                          "Frejat",
+                                          "Segredos"
+                                      ],
+                                      [
+                                          "MV Bill",
+                                          "Só Deus Pode Me Julgar"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "Instinto Coletivo"
+                                      ],
+                                      [
+                                          "Marcelo D2",
+                                          "Qual É?"
+                                      ],
+                                      [
+                                          "Capital Inicial",
+                                          "Quatro Vezes Você"
+                                      ],
+                                      [
+                                          "Charlie Brown Jr.",
+                                          "Só por Uma Noite"
+                                      ],
+                                      [
+                                          "Los Hermanos",
+                                          "Cara Estranho"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Dois Rios"
+                                      ],
+                                      [
+                                          "Marcelo D2",
+                                          "Loadeando"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "O Salto"
+                                      ],
+                                      [
+                                          "Pitty",
+                                          "Equalize"
+                                      ],
+                                      [
+                                          "Sandy \u0026 Junior",
+                                          "Desperdiçou"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Vou Deixar"
+                                      ],
+                                      [
+                                          "Pitty",
+                                          "Na Sua Estante"
+                                      ],
+                                      [
+                                          "Autoramas",
+                                          "Mundo Moderno"
+                                      ],
+                                      [
+                                          "Charlie Brown Jr.",
+                                          "Não Viva em Vão"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Seus Passos"
+                                      ],
+                                      [
+                                          "NX Zero",
+                                          "Pela Última Vez"
+                                      ],
+                                      [
+                                          "Charlie Brown Jr.",
+                                          "Pontes Indestrutíveis"
+                                      ],
+                                      [
+                                          "CPM 22",
+                                          "Escolhas, Provas e Promessas"
+                                      ],
+                                      [
+                                          "Marcelo D2",
+                                          "Desabafo"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "Monstro Invisível"
+                                      ],
+                                      [
+                                          "Pitty",
+                                          "De Você"
+                                      ],
+                                      [
+                                          "Skank",
+                                          "Sutilmente"
+                                      ],
+                                      [
+                                          "Emicida",
+                                          "Triunfo"
+                                      ],
+                                      [
+                                          "O Rappa",
+                                          "Súplica Cearense"
+                                      ]
+                                  ]
+                    }
+                ]
+}

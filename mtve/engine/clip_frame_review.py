@@ -10,12 +10,15 @@ def compare(frames):
     if len(frames)!=3:return {"status":"incomplete"}
     scaled=[im.convert("RGB").resize((64,48)).crop((3,5,61,43)) for im in frames]
     distances=[round(sum(ImageStat.Stat(ImageChops.difference(a,b)).mean)/3,2) for a,b in combinations(scaled,2)]
+    if max(distances)<5 and all(max(ImageStat.Stat(im).stddev)<2 for im in scaled):return {"status":"blank_thumbnails","actual_video_verified":False}
     return {"status":"suspected_static" if max(distances)<5 else "diverse_thumbnails" if min(distances)>7 else "review_required","distance":distances,"actual_video_verified":False}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--review",type=Path,required=True);p.add_argument("--out",type=Path,required=True);p.add_argument("--limit",type=int,default=8);a=p.parse_args()
     if not 1<=a.limit<=12:p.error("limit 1..12")
-    candidates=json.loads(a.review.read_text(encoding="utf-8"))["candidates"][:a.limit]
-    a.out.mkdir(parents=True,exist_ok=True);results=[];stop=None
+    pool=json.loads(a.review.read_text(encoding="utf-8"))["candidates"]
+    prior=a.out/"review.json";results=json.loads(prior.read_text(encoding="utf-8"))["rows"] if prior.exists() else []
+    seen={r["id"] for r in results};candidates=[r for r in pool if r["id"] not in seen][:a.limit]
+    a.out.mkdir(parents=True,exist_ok=True);stop=None
     for r in candidates:
         ident=r["id"];frames=[];urls=[]
         for n in (1,2,3):
