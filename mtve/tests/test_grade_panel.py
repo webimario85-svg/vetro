@@ -43,7 +43,7 @@ class PanelTests(unittest.TestCase):
             req.add_header("X-MTVE-Token",token)
             with urllib.request.urlopen(req) as f:self.assertEqual(len(json.load(f)["revision"]),64)
         finally:server.shutdown();server.server_close();thread.join()
-    def test_native_version_gate_1623(self):
+    def test_native_version_gate_1625(self):
         from grade_panel import TV
         from unittest.mock import patch
         tv=TV("http://192.168.1.10:8099/exec")
@@ -52,6 +52,8 @@ class PanelTests(unittest.TestCase):
             self.assertEqual(tv.write(data,"default"),target)
             sql=command.call_args.args[0]
             self.assertIn('-e "version [1.6.23]"',sql)
-            self.assertNotIn('version [1.6.24]',sql)
+            self.assertIn('-e "version [1.6.24]"',sql)
+            self.assertIn('-e "version [1.6.25]"',sql)
+            self.assertNotIn('version [1.6.26]',sql)
             self.assertIn('flock -x 9',sql)
             self.assertIn('test "$actual" = "default"',sql)
