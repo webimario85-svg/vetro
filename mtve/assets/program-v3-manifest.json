@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "candidate_not_approved",
+  "status": "seven_approved_two_pronunciation_revisions",
   "programs": [
     {
       "id": "flashback",
@@ -12,11 +12,17 @@
       "duration": 6.5,
       "voice_end_margin_seconds": 1.004,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video": "flashback-opening-v3.mp4",
       "video_sha256": "313E83E250F8D054539B196EB9B53F52786A7207ADF198D711C474F9BE2C5E53",
       "video_decode": "PASS",
-      "tv_qa": "pending"
+      "tv_qa": "PLAY_FINISHED_PASS",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "volume",
@@ -25,14 +31,20 @@
       "voice_seconds": 3.082438,
       "audio": "volume-mix-v3.wav",
       "audio_sha256": "74F76103C0FDE1E4B3F40E92BB16302082574CDE7AA7E4D2E30EB9516FF04B14",
-      "duration": 5.0,
+      "duration": 5,
       "voice_end_margin_seconds": 1.568,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video": "volume-opening-v3.mp4",
       "video_sha256": "E19CFC1816D1F97EDB9E1AF312970ECAFD4FF4FCF9FDA5EB6A897F9DFC0F236A",
       "video_decode": "PASS",
-      "tv_qa": "pending"
+      "tv_qa": "PLAY_FINISHED_PASS",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "mix-brasil",
@@ -41,14 +53,20 @@
       "voice_seconds": 3.709375,
       "audio": "mix-brasil-mix-v3.wav",
       "audio_sha256": "8688F762195DB6B4143A37B34C17BD671D41E76020360FB1581BBCB8938B4C01",
-      "duration": 5.0,
+      "duration": 5,
       "voice_end_margin_seconds": 0.941,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video": "mix-brasil-opening-v3.mp4",
       "video_sha256": "BFC985826BA30CA85E40792EFE3D0613007405451358F4F2E070E52B71784636",
       "video_decode": "PASS",
-      "tv_qa": "pending"
+      "tv_qa": "PLAY_FINISHED_PASS",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "disk",
@@ -57,16 +75,22 @@
       "voice_seconds": 3.552625,
       "audio": "disk-mix-v3.wav",
       "audio_sha256": "41E6A67840DE48EFC20C67863E8A555864CB09CE4D29E0FF9FD6B189011F12F5",
-      "duration": 5.0,
+      "duration": 5,
       "voice_end_margin_seconds": 1.097,
       "audio_decode": "PASS",
       "approved": false,
       "video_decode": "PASS",
       "video": "disk-opening-v3.mp4",
       "video_sha256": "DCA6848EC4F91045BCFD7286D9270AA79F5186C5588731D51B0E72003E67996D",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "station/bumper-frame"
+      "art_slot": "station/bumper-frame",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "revise_pronunciation",
+        "note": "Pronounced metevê, missing initial E."
+      }
     },
     {
       "id": "top10",
@@ -82,9 +106,15 @@
       "video_decode": "PASS",
       "video": "top10-opening-v3.mp4",
       "video_sha256": "B68EB673909505EAC0CA3103A26B4D2C2DDEEB522DF06AD40463AB939D418E26",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "epg/background"
+      "art_slot": "epg/background",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "revise_pronunciation",
+        "note": "Pronounced emêtevê, incorrect stress/vowel."
+      }
     },
     {
       "id": "hits",
@@ -96,13 +126,19 @@
       "duration": 5.5,
       "voice_end_margin_seconds": 1.101,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video_decode": "PASS",
       "video": "hits-opening-v3.mp4",
       "video_sha256": "79F47B3508712F6C6B77D60B56DEBDCDCFC0C2820FFE4129A8124E31A7C8518E",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "station/bumper-frame"
+      "art_slot": "station/bumper-frame",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "bom-dia",
@@ -111,16 +147,22 @@
       "voice_seconds": 3.709375,
       "audio": "bom-dia-mix-v3.wav",
       "audio_sha256": "7675C30E7BDC2216BD3CFD863DC9BF5FB2666ED1894EFEF26A8BA2E10A15F0F9",
-      "duration": 5.0,
+      "duration": 5,
       "voice_end_margin_seconds": 0.941,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video_decode": "PASS",
       "video": "bom-dia-opening-v3.mp4",
       "video_sha256": "022B28D723D7A51318E4834BA68B3882A1881AAC8321CB87DF4B68C336A94DC6",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "station/bumper-frame"
+      "art_slot": "station/bumper-frame",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "madrugada",
@@ -129,16 +171,22 @@
       "voice_seconds": 3.709375,
       "audio": "madrugada-mix-v3.wav",
       "audio_sha256": "DE7096DBAFF0886ECDBB41F7D59BC4CB0A8D24E3366726DFCE606C5BF6DCC389",
-      "duration": 5.0,
+      "duration": 5,
       "voice_end_margin_seconds": 0.941,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video_decode": "PASS",
       "video": "madrugada-opening-v3.mp4",
       "video_sha256": "2293E8AC6FF8BEBCB5C127A743817D7052BFFAE008AB0F4C40C8851EEE6FB2FE",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "epg/background"
+      "art_slot": "epg/background",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     },
     {
       "id": "interval",
@@ -150,13 +198,19 @@
       "duration": 5.5,
       "voice_end_margin_seconds": 1.023,
       "audio_decode": "PASS",
-      "approved": false,
+      "approved": true,
       "video_decode": "PASS",
       "video": "interval-opening-v3.mp4",
       "video_sha256": "518C6B50EC426A56D4E1D195EC829C2CA48BCDB854D6A3161085DC257DAE5331",
-      "tv_qa": "pending",
+      "tv_qa": "PLAY_FINISHED_PASS",
       "visual": "shared_identity_draft",
-      "art_slot": "station/interval-frame"
+      "art_slot": "station/interval-frame",
+      "review": {
+        "date": "2026-12-01",
+        "reviewer": "user",
+        "decision": "approved",
+        "note": "User approved this exact rendered preview after Samsung QA."
+      }
     }
   ]
 }

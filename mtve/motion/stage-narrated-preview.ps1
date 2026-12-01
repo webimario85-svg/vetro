@@ -1,6 +1,6 @@
-param([Parameter(Mandatory=$true)][string]$NativeApp,[Parameter(Mandatory=$true)][string]$Destination,[Parameter(Mandatory=$true)][string]$Media,[Parameter(Mandatory=$true)][string]$Dotnet)
+param([Parameter(Mandatory=$true)][string]$NativeApp,[Parameter(Mandatory=$true)][string]$Destination,[Parameter(Mandatory=$true)][string]$Media,[Parameter(Mandatory=$true)][string]$Dotnet,[string]$ManifestPath=(Join-Path (Split-Path $PSScriptRoot -Parent) 'assets\program-v3-manifest.json'),[ValidateSet('1.6.23','1.6.24')][string]$TargetVersion='1.6.23')
 $ErrorActionPreference='Stop'
-$manifest=Get-Content (Join-Path (Split-Path $PSScriptRoot -Parent) 'assets\program-v3-manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
+$manifest=Get-Content $ManifestPath -Raw -Encoding UTF8|ConvertFrom-Json
 $src=(Resolve-Path $NativeApp).Path
 $dst=[IO.Path]::GetFullPath($Destination)
 if($dst.StartsWith($src+'\',[StringComparison]::OrdinalIgnoreCase) -or $dst -eq $src -or (Test-Path $dst)){throw 'Isolated, new destination required'}
@@ -13,7 +13,7 @@ if($files.Matches($screen).Count -ne 1 -or $titles.Matches($screen).Count -ne 1)
 $labels=@{'flashback'='Flashback';'volume'='Volume Maximo';'mix-brasil'='Mix Brasil';'disk'='Disk MTVE';'top10'='Top 10';'hits'='MTVE Hits';'bom-dia'='Bom Dia MTVE';'madrugada'='MTVE Madrugada';'interval'='Daqui a pouco'}
 $names=@();$display=@();$expected=@{}
 foreach($r in $manifest.programs){
- if(!$labels.ContainsKey($r.id) -or $r.approved -ne $false -or $r.video_decode -ne 'PASS' -or $r.video -ne ($r.id+'-opening-v3.mp4')){throw 'Unexpected preview row'}
+ if(!$labels.ContainsKey($r.id) -or $r.video_decode -ne 'PASS' -or $r.video -ne ($r.id+'-opening-v3.mp4')){throw 'Unexpected preview row'}
  $f=Join-Path $Media $r.video
  if((Get-FileHash $f).Hash -ne $r.video_sha256){throw 'Preview digest mismatch'}
  $name='mtve-review-'+$r.id+'.mp4';$expected[$name]=$r.video_sha256
@@ -27,7 +27,7 @@ $screen=$titles.Replace($screen,('private readonly string[] titles = { '+($displ
 if($LASTEXITCODE -ge 8){throw 'Copy failed'}
 $u=New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText((Join-Path $dst 'Ui\MusicPreviewScreen.cs'),$screen,$u)
-[IO.File]::WriteAllText((Join-Path $dst 'tizen-manifest.xml'),$version.Replace('version="1.6.22"','version="1.6.23"'),$u)
+[IO.File]::WriteAllText((Join-Path $dst 'tizen-manifest.xml'),$version.Replace('version="1.6.22"',('version="'+$TargetVersion+'"')),$u)
 foreach($r in $manifest.programs){
  $target=Join-Path $dst ('res\video\mtve-review-'+$r.id+'.mp4')
  Copy-Item (Join-Path $Media $r.video) $target
@@ -37,7 +37,7 @@ foreach($r in $manifest.programs){
 $ErrorActionPreference='Continue'
 & $Dotnet build (Join-Path $dst 'OmegaTube.csproj') -c Release -v quiet -p:NuGetAudit=false -p:RestoreIgnoreFailedSources=true
 if($LASTEXITCODE){throw 'Isolated Tizen build failed'}
-$package=Join-Path $dst 'bin\Release\tizen60\org.vetromusic.native-1.6.23.tpk'
+$package=Join-Path $dst ('bin\Release\tizen60\org.vetromusic.native-'+$TargetVersion+'.tpk')
 if(!(Test-Path $package)){throw 'TPK missing'}
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $zip=[IO.Compression.ZipFile]::OpenRead($package)
