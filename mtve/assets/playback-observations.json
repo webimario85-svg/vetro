@@ -30,6 +30,36 @@
       "source": "official YouTube watch page in Opera",
       "actual_video_verified": false,
       "approved": false
+    },
+    {
+      "id": "atXuxbc7zZk",
+      "status": "visual_sample_pass",
+      "note": "Two rendered frames with moving performer and original video credits; official upload.",
+      "url": "https://www.youtube.com/watch?v=atXuxbc7zZk",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
+    },
+    {
+      "id": "NRcL5QIYoEQ",
+      "status": "visual_sample_pass",
+      "note": "Official player showed moving tunnel and rail footage, artist channel, duration 6:46.",
+      "url": "https://www.youtube.com/watch?v=NRcL5QIYoEQ",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
+    },
+    {
+      "id": "bZTwKUJDU1M",
+      "status": "visual_sample_pass",
+      "note": "Two distinct rendered animated scenes, official artist/VEVO upload. Produced animated clip, not lyric video.",
+      "url": "https://www.youtube.com/watch?v=bZTwKUJDU1M",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
     }
   ]
 }

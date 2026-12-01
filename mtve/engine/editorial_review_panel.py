@@ -38,17 +38,23 @@ def make_handler(review_path,ledger_path,port,token):
             if not self.host_ok() or self.path!="/":return self.reply(404,"Not found")
             self.reply(200,page(load(review_path,{}),load(ledger_path,[]),token))
         def do_POST(self):
-            if not self.host_ok() or self.path!="/review":return self.reply(403,"Forbidden")
+            permitted=self.host_ok() and self.path=="/review"
             try:
                 n=int(self.headers.get("Content-Length","0"))
-                if not 0<n<=8192:raise ValueError("size")
-                f={k:v[0] for k,v in parse_qs(self.rfile.read(n).decode("utf-8"),max_num_fields=16).items()}
+                if not 0<n<=8192:return self.reply(400 if permitted else 403,"Invalid request")
+                # Drain a bounded body before rejecting Host; otherwise Windows can
+                # reset the connection before the client receives the 403.
+                self.connection.settimeout(3)
+                raw=self.rfile.read(n)
+                if not permitted:return self.reply(403,"Forbidden")
+                if len(raw)!=n:raise ValueError("truncated body")
+                f={k:v[0] for k,v in parse_qs(raw.decode("utf-8"),max_num_fields=16).items()}
                 if not secrets.compare_digest(f.get("csrf",""),token):return self.reply(403,"Forbidden")
                 candidate=next(r for r in load(review_path,{})["candidates"] if r["id"]==f.get("id"))
                 result=decide(candidate,f)
                 ledger=[r for r in load(ledger_path,[]) if r["id"]!=result["id"]]+[result]
                 atomic_write(ledger_path,json.dumps(ledger,ensure_ascii=False,indent=2))
-            except (ValueError,StopIteration,KeyError,UnicodeError):return self.reply(400,"Revisão incompleta ou inválida. Volte e confira os campos.")
+            except (ValueError,StopIteration,KeyError,UnicodeError,TimeoutError):return self.reply(400,"Revisão incompleta ou inválida. Volte e confira os campos.")
             self.send_response(303);self.send_header("Location","/");self.end_headers()
         def log_message(self,*args):pass
     return Handler
