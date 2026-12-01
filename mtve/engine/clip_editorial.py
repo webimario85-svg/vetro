@@ -30,7 +30,8 @@ def assess(seed,row,metadata,review,manual):
         if (verified and name==artist) or (name==artist+"vevo") or (norm(channel) in LABELS and artist in compact(title)):
             return "official_video_candidate"
     return "hold_unverified_upload"
-def run(seeds,catalog,meta,review,manual):
+def run(seeds,catalog,meta,review,manual,playback=()):
+    observations={r['id']:r for r in playback if re.fullmatch(r'[A-Za-z0-9_-]{11}',r.get('id','')) and r.get('url')=='https://www.youtube.com/watch?v='+r['id']}
     lookup={r["id"]:r for r in catalog};counts=collections.Counter();rows=[]
     seeds=list(seeds);known={s["id"] for s in seeds}
     for ident,e in manual.items():
@@ -41,6 +42,8 @@ def run(seeds,catalog,meta,review,manual):
         # Missing row or mismatched catalog identity never lends provenance.
         if compact(row.get("artist"))!=compact(s["artist"]) or compact(row.get("title"))!=compact(s["title"]):row={}
         status=assess(s,row,meta.get(ident,{}),review.get(ident,{}),manual.get(ident,{}))
+        observation=observations.get(ident,{})
+        if observation.get('status')=='unavailable':status='excluded_playback_unavailable'
         e=manual.get(ident,{})
         if status=="official_video_candidate" and e.get("id")==ident and compact(e.get("artist"))==compact(s["artist"]) and compact(e.get("song"))==compact(s["title"]) and e.get("region") in ("BR","INT"):
             s={**s,"region":e["region"]}
@@ -48,9 +51,9 @@ def run(seeds,catalog,meta,review,manual):
         rows.append({**s,"status":status,"approved":False,"historical_source":(row.get("historical_evidence") or [{"url":"https://wantmymtv.org/channels/mtvbrasil/"}])[0]["url"] if historical(row) else manual.get(ident,{}).get("historical_source"),"video_url":"https://www.youtube.com/watch?v="+ident})
     return {"schema":1,"total":len(rows),"counts":dict(counts),"approved":0,"candidates":[r for r in rows if r["status"]=="official_video_candidate"],"rows":rows}
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--seeds",type=Path,required=True);p.add_argument("--catalog",type=Path,required=True);p.add_argument("--metadata",type=Path,required=True);p.add_argument("--review",type=Path,required=True);p.add_argument("--manual",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--playback",type=Path,default=Path(__file__).resolve().parent.parent/"assets"/"playback-observations.json");p.add_argument("--seeds",type=Path,required=True);p.add_argument("--catalog",type=Path,required=True);p.add_argument("--metadata",type=Path,required=True);p.add_argument("--review",type=Path,required=True);p.add_argument("--manual",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     def load(p):return json.loads(p.read_text(encoding="utf-8-sig"))
-    data=run(parse_seeds(a.seeds.read_text(encoding="utf-8-sig")),load(a.catalog),load(a.metadata),load(a.review),load(a.manual))
+    data=run(parse_seeds(a.seeds.read_text(encoding="utf-8-sig")),load(a.catalog),load(a.metadata),load(a.review),load(a.manual),load(a.playback)["observations"])
     atomic_write(a.out,json.dumps(data,ensure_ascii=False,indent=2))
     print(json.dumps({k:v for k,v in data.items() if k not in ("rows","candidates")}))
 if __name__=="__main__":main()

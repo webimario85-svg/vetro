@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "observations": [
+    {
+      "id": "CvBfHwUxHIk",
+      "status": "visual_sample_pass",
+      "note": "Official YouTube player displayed distinct produced scenes, verified artist channel. Thumbnail blank result resolved; full playback not reviewed.",
+      "url": "https://www.youtube.com/watch?v=CvBfHwUxHIk",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
+    },
+    {
+      "id": "vF1Ad3brdzY",
+      "status": "unavailable",
+      "note": "Official YouTube player reported Este vídeo não está mais disponível.",
+      "url": "https://www.youtube.com/watch?v=vF1Ad3brdzY",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
+    },
+    {
+      "id": "_CZunqkl_r4",
+      "status": "unavailable",
+      "note": "Official YouTube player reported removed for violent or explicit content policy.",
+      "url": "https://www.youtube.com/watch?v=_CZunqkl_r4",
+      "observed_date": "2026-11-30",
+      "source": "official YouTube watch page in Opera",
+      "actual_video_verified": false,
+      "approved": false
+    }
+  ]
+}
